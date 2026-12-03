@@ -173,10 +173,12 @@ function lightHTML() {
 P.home = () => {
   const looks = Object.keys(DS.designs).length, inL = DS.lists.ap.living, exL = DS.lists.ap.exterior;
   const inImg = dimg(inL[3] || inL[0]), exImg = dimg(exL[1] || exL[0]);
-  return `<section class="hs" id="hs" aria-roledescription="carousel" aria-label="Brands">
-  ${BRANDS.map((b, i) => `<article class="hs-slide${i ? '' : ' on'}" aria-label="${b.name}"><div class="hs-bg" style="background-image:url(images/d/${DS.hero[b.id]}.webp)"></div><div class="hs-in w"><a class="hs-logo" href="#/brand/${b.slug}" aria-label="${b.name}"><img src="${b.logo}" alt="${b.name}"></a><h1>${b.l1} <em>${b.l2}</em></h1><p>${b.sub}</p><div class="row"><a class="hbtn" href="#/brand/${b.slug}">${b.name} dekho</a><a class="hbtn ghost" href="#/brand/${b.slug}/interior">Interior looks</a></div></div></article>`).join('')}
-  <button class="hs-arr prev" aria-label="Pichla">${bigArrow('l')}</button><button class="hs-arr next" aria-label="Agla">${bigArrow('r')}</button>
-  <div class="hs-dots" role="tablist">${BRANDS.map((b, i) => `<button class="${i ? '' : 'on'}" aria-label="${b.name}"></button>`).join('')}</div></section>
+  const cnt = b => Object.values(DS.lists[b.id]).reduce((x, l) => x + l.length, 0), nS = b => SH.filter(s => s.b === b.bi).length;
+  return `<section class="cf" id="hs" aria-roledescription="carousel" aria-label="Brands">
+  <div class="cf-bgs" aria-hidden="true">${BRANDS.map((b, i) => `<div class="cf-bg${i ? '' : ' on'}" style="background-image:url(images/d/${DS.hero[b.id]}.webp)"></div>`).join('')}</div>
+  <div class="w cf-head"><div class="cf-shop">${ico('pin', 15)} ${SHOPN} · Passi Kandi</div><h1>Rang aapka, <em>kaam hamara.</em></h1><p>Teen bharosemand brands, ${SH.length.toLocaleString('en-IN')} asli shades. Brand chuno aur andar dekho.</p></div>
+  <div class="cf-stage">${BRANDS.map((b, i) => `<article class="cf-card" data-i="${i}" aria-label="${b.name}"><img src="images/d/${DS.hero[b.id]}.webp" alt="${b.name} look"><div class="cf-in"><span class="cf-logo"><img src="${b.logo}" alt="${b.name}"></span><h2>${b.name}</h2><p>${nS(b).toLocaleString('en-IN')} shades · ${cnt(b)} looks</p><div class="row"><a class="hbtn" href="#/brand/${b.slug}">${b.name} dekho</a><a class="hbtn ghost" href="#/brand/${b.slug}/interior">Interior looks</a></div></div></article>`).join('')}</div>
+  <div class="cf-nav"><button class="cf-arr prev" aria-label="Pichla">${bigArrow('l')}</button><div class="cf-dots">${BRANDS.map((b, i) => `<button class="${i ? '' : 'on'}" aria-label="${b.name}"></button>`).join('')}</div><button class="cf-arr next" aria-label="Agla">${bigArrow('r')}</button></div></section>
   ${shopHTML()}
   <section class="sec t3sec"><div class="w"><div class="t3">${BRANDS.map(b => `<a class="tile3" href="#/brand/${b.slug}"><img src="${dimg(DS.hero[b.id], '-s')}" alt="" loading="lazy"><span>${b.name}</span></a>`).join('')}</div></div></section>
   <section class="fs fs-r"><div class="fs-img"><img data-px src="${inImg}" alt="" loading="lazy"></div><div class="w fs-wrap"><div class="fs-box"><div class="eyebrow">Interior looks</div><h2 class="h2">Andar ke rang, sukoon ke saath</h2><p>Living room, bedroom, kitchen, bathroom, bachon ka kamra, dining aur pooja room. Har kamre ke dher saare looks, shades ke asli naam aur code ke saath.</p><div class="fs-links">${BRANDS.map(b => `<a href="#/brand/${b.slug}/interior">${b.name} ${ico('arrow', 16)}</a>`).join('')}</div></div></div></section>
@@ -194,12 +196,14 @@ P.home = () => {
 const HS = { i: 0, t: null, go: null };
 function heroStop() { if (HS.t) clearInterval(HS.t); HS.t = null; }
 function heroInit() {
-  const h = $('#hs'); if (!h) return; const sl = $$('.hs-slide', h), dots = $$('.hs-dots button', h); HS.i = 0;
-  const go = n => { HS.i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === HS.i)); dots.forEach((d, k) => d.classList.toggle('on', k === HS.i)); };
-  const arm = () => { heroStop(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; HS.t = setInterval(() => { if (!document.hidden && !h.matches(':hover')) go(HS.i + 1); }, 6500); };
-  dots.forEach((d, k) => d.addEventListener('click', () => { go(k); arm(); }));
-  $('.hs-arr.prev', h).addEventListener('click', () => { go(HS.i - 1); arm(); }); $('.hs-arr.next', h).addEventListener('click', () => { go(HS.i + 1); arm(); });
-  let x0 = null; h.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); h.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { go(HS.i + (dx < 0 ? 1 : -1)); arm(); } x0 = null; });
+  const h = $('#hs'); if (!h) return; const cards = $$('.cf-card', h), bgs = $$('.cf-bg', h), dots = $$('.cf-dots button', h), n = cards.length; HS.i = 0;
+  const go = k => { HS.i = (k + n) % n; cards.forEach((c, j) => { const d = (j - HS.i + n) % n; c.dataset.pos = d === 0 ? 'c' : d === 1 ? 'r' : 'l'; c.setAttribute('aria-hidden', d !== 0); }); bgs.forEach((g, j) => g.classList.toggle('on', j === HS.i)); dots.forEach((d, j) => d.classList.toggle('on', j === HS.i)); };
+  const arm = () => { heroStop(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; HS.t = setInterval(() => { if (!document.hidden && !h.matches(':hover')) go(HS.i + 1); }, 3000); };
+  go(0);
+  cards.forEach((c, j) => c.addEventListener('click', e => { if (c.dataset.pos !== 'c') { e.preventDefault(); go(j); arm(); } }));
+  dots.forEach((d, j) => d.addEventListener('click', () => { go(j); arm(); }));
+  $('.cf-arr.prev', h).addEventListener('click', () => { go(HS.i - 1); arm(); }); $('.cf-arr.next', h).addEventListener('click', () => { go(HS.i + 1); arm(); });
+  let x0 = null; h.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); h.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(HS.i + (dx < 0 ? 1 : -1)); arm(); } x0 = null; });
   arm();
 }
 /* brand shade card */
