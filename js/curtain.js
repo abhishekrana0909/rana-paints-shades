@@ -20,12 +20,11 @@
     const pad = Math.round(tw * .045), base = th > tw ? th * .72 : th * .84, nameSize = Math.round(th > tw ? tw * .115 : Math.min(th * .1, tw * .07));
     x.fillStyle = '#fff'; x.font = `500 ${nameSize}px "Cormorant Garamond", Georgia, serif`; x.textBaseline = 'alphabetic';
     x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 18;
-    x.fillText(sl.name, pad, base - nameSize * .55);
-    x.shadowBlur = 0; x.font = `300 ${Math.round(nameSize * .3)}px Jost, system-ui, sans-serif`; x.globalAlpha = .9;
-    x.fillText(sl.sub, pad, base); x.globalAlpha = 1;
+    x.fillText(sl.name, pad, base);
+    x.shadowBlur = 0;
     if (logo) {
       const lh = Math.round(nameSize * (sl.logoScale || .55)), lw = logo.width * lh / logo.height, px = Math.round(lh * .45), py = Math.round(lh * .28);
-      const bx = pad, by = base - nameSize * 1.75 - lh - py * 2, bw = lw + px * 2, bh = lh + py * 2, r = bh / 2;
+      const bx = pad, by = base - nameSize * 1.2 - lh - py * 2, bw = lw + px * 2, bh = lh + py * 2, r = bh / 2;
       x.fillStyle = '#fff'; x.beginPath(); x.moveTo(bx + r, by); x.arcTo(bx + bw, by, bx + bw, by + bh, r); x.arcTo(bx + bw, by + bh, bx, by + bh, r); x.arcTo(bx, by + bh, bx, by, r); x.arcTo(bx, by, bx + bw, by, r); x.fill();
       x.drawImage(logo, bx + px, by + py, lw, lh);
     }

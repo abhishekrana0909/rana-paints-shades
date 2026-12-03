@@ -176,8 +176,8 @@ P.home = () => {
   const cnt = b => Object.values(DS.lists[b.id]).reduce((x, l) => x + l.length, 0), nS = b => SH.filter(s => s.b === b.bi).length;
   return `<section class="ch" id="hs" aria-label="Brands">
   <canvas class="ch-cv" aria-hidden="true"></canvas><div class="ch-fb" aria-hidden="true"></div>
-  <div class="ch-top w"><div class="cf-shop">${ico('pin', 15)} ${SHOPN} · Passi Kandi</div><h1>Rang aapka, <em>kaam hamara.</em></h1></div>
-  <div class="ch-bot w"><div class="row ch-cta"><a class="hbtn" id="chGo" href="#/brand/${BRANDS[0].slug}">${BRANDS[0].name} dekho</a><a class="hbtn ghost" id="chIn" href="#/brand/${BRANDS[0].slug}/interior">Interior looks</a></div><div class="cf-dots ch-dots">${BRANDS.map((b, i) => `<button class="${i ? '' : 'on'}" aria-label="${b.name}"></button>`).join('')}</div></div></section>
+  <div class="ch-top w"><h1>Rang aapka, <em>kaam hamara.</em></h1></div>
+  <div class="ch-bot w"><div class="row ch-cta"><a class="hbtn" id="chGo" href="#/brand/${BRANDS[0].slug}">${BRANDS[0].name} dekho</a></div><div class="cf-dots ch-dots">${BRANDS.map((b, i) => `<button class="${i ? '' : 'on'}" aria-label="${b.name}"></button>`).join('')}</div></div></section>
   ${shopHTML()}
   <section class="sec t3sec"><div class="w"><div class="t3">${BRANDS.map(b => `<a class="tile3" href="#/brand/${b.slug}"><img src="${dimg(DS.hero[b.id], '-s')}" alt="" loading="lazy"><span>${b.name}</span></a>`).join('')}</div></div></section>
   <section class="fs fs-r"><div class="fs-img"><img data-px src="${inImg}" alt="" loading="lazy"></div><div class="w fs-wrap"><div class="fs-box"><div class="eyebrow">Interior looks</div><h2 class="h2">Andar ke rang, sukoon ke saath</h2><p>Living room, bedroom, kitchen, bathroom, bachon ka kamra, dining aur pooja room. Har kamre ke dher saare looks, shades ke asli naam aur code ke saath.</p><div class="fs-links">${BRANDS.map(b => `<a href="#/brand/${b.slug}/interior">${b.name} ${ico('arrow', 16)}</a>`).join('')}</div></div></div></section>
