@@ -491,6 +491,15 @@ function footer() {
   <p class="fine">Asian Paints, Berger Paints aur Birla Opus unke apne maalikon ke trademark hain. Ye ek swatantra guide hai, jo Rana Paints ne apne grahkon ke liye banayi hai. Shade ke naam aur code unki public colour catalogue se hain. Screen par dikhne wala rang sirf andaza hai, final shade hamesha physical shade card se confirm karein. Photos Unsplash aur Pexels se, unke free licence ke tahat.</p><a class="totop-f" href="#" data-a="top">↑ Back to top</a></div>`;
 }
 
+/* header: transparent over the hero on home, solid after scrolling */
+function hdSync() {
+  const hd = $('#hd'), pr = $('.promo'); if (!hd) return;
+  document.documentElement.style.setProperty('--hdh', hd.offsetHeight + 'px');
+  document.documentElement.style.setProperty('--prh', (pr ? pr.offsetHeight : 0) + 'px');
+  hd.classList.toggle('solid', !document.body.classList.contains('is-home') || scrollY > 40);
+}
+addEventListener('scroll', () => { const hd = $('#hd'); if (hd) hd.classList.toggle('solid', !document.body.classList.contains('is-home') || scrollY > 40); }, { passive: true });
+addEventListener('resize', hdSync);
 /* ---------- router ---------- */
 const TITLES = { brand: 'Brand | Rana Paints Shades', design: 'Look | Rana Paints Shades', home: 'Rana Paints Shades – shades chuno aur WhatsApp karo', shades: 'Shades – Asian Paints, Berger, Birla Opus | Rana Paints Shades', ideas: 'Ghar ke rang combinations | Rana Paints Shades', preview: 'Kamre me rang preview | Rana Paints Shades', finder: 'Rang dhundo | Rana Paints Shades', guide: 'Rang gyan | Rana Paints Shades', service: 'Hamara kaam – poore ghar ka paint theka | Rana Paints Shades', list: 'Meri list | Rana Paints Shades' };
 function hparts() { return location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean); }
@@ -502,6 +511,7 @@ function render() {
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === nk)); $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
   if (r === 'finder') setTimeout(bindFinder, 0); if (r === 'list') bindList(); if (r === 'guide') { ['ca', 'cw', 'cc', 'cv'].forEach(id => $('#' + id).addEventListener('input', calc)); calc(); }
   if (!render.first) { render.first = 1; } else window.scrollTo(0, 0);
+  document.body.classList.toggle('is-home', r === 'home'); hdSync();
   if (r === 'home') heroInit();
   if (window.MOTION) MOTION.scan($('#app'));
   updCount();
